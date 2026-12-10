@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-sinf Informatika — II chorak 2-BSB (Original) Savol va Javoblar</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    padding: 28px 20px;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  /* Sarlavha qismi */
+  .home-header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding: 26px 22px;
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(2, 132, 199, 0.08);
+  }
+  .teacher-info {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .home-badge {
+    display: inline-block;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .home-header h1 {
+    font-size: 25px;
+    color: #0284c7;
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .home-header p {
+    font-size: 16px;
+    color: #334155;
+  }
+
+  /* Topshiriq kartochkalari (ochiladigan) */
+  .task-card {
+    background: #ffffff;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-left: 7px solid #0284c7;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+  .task-card:nth-child(2) { border-left-color: #10b981; }
+  .task-card:nth-child(3) { border-left-color: #f59e0b; }
+  .task-card:nth-child(4) { border-left-color: #8b5cf6; }
+  .task-card:nth-child(5) { border-left-color: #ef4444; }
+
+  .task-card:hover {
+    box-shadow: 0 14px 30px rgba(2, 132, 199, 0.14);
+  }
+
+  /* Savol sarlavhasi (bosiladigan qism) */
+  summary.task-question {
+    list-style: none;
+    padding: 22px 26px;
+    cursor: pointer;
+    user-select: none;
+    background: #ffffff;
+    transition: background 0.2s ease;
+  }
+  summary.task-question::-webkit-details-marker {
+    display: none;
+  }
+  summary.task-question:hover {
+    background: #f8fafc;
+  }
+
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+  }
+  .task-card:nth-child(2) .q-badge { background: #d1fae5; color: #047857; }
+  .task-card:nth-child(3) .q-badge { background: #fef3c7; color: #b45309; }
+  .task-card:nth-child(4) .q-badge { background: #ede9fe; color: #6d28d9; }
+  .task-card:nth-child(5) .q-badge { background: #fee2e2; color: #b91c1c; }
+
+  .click-hint {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0284c7;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  details[open] .click-hint::after {
+    content: " ▲ (Yopish uchun bosing)";
+  }
+  details:not([open]) .click-hint::after {
+    content: " ▼ (Javobni ko‘rish uchun bosing)";
+  }
+
+  .q-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .q-sublist {
+    margin-left: 22px;
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .q-sublist li {
+    margin-bottom: 5px;
+  }
+
+  /* 1-topshiriq DTP shablonlari chizmasi */
+  .dtp-templates {
+    display: flex;
+    gap: 18px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .tpl-card {
+    width: 175px;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    position: relative;
+  }
+  .tpl-label {
+    font-weight: 900;
+    font-size: 16px;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .tpl-title-box {
+    border: 2px solid #475569;
+    padding: 5px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    background: #ffffff;
+  }
+  .tpl-img-box {
+    border: 2px solid #475569;
+    height: 75px;
+    margin-bottom: 8px;
+    background: linear-gradient(to top right, transparent calc(50% - 1px), #475569, transparent calc(50% + 1px)),
+                linear-gradient(to bottom right, transparent calc(50% - 1px), #475569, transparent calc(50% + 1px)),
+                #ffffff;
+  }
+  .tpl-line-box {
+    border: 1.5px solid #475569;
+    height: 12px;
+    margin-bottom: 6px;
+    background: #ffffff;
+  }
+  .tpl-cols {
+    display: flex;
+    gap: 4px;
+    height: 110px;
+  }
+  .tpl-col {
+    flex: 1;
+    border: 1.5px solid #475569;
+    background: repeating-linear-gradient(to bottom, #ffffff, #ffffff 12px, #64748b 13px, #ffffff 14px);
+  }
+  .tpl-doc-lines {
+    height: 92px;
+    background: repeating-linear-gradient(to bottom, #ffffff, #ffffff 14px, #475569 15px, #ffffff 16px);
+    margin-bottom: 6px;
+  }
+  .tpl-sign {
+    width: 48px;
+    height: 14px;
+    border: 1.5px solid #475569;
+    margin-left: auto;
+    background: #ffffff;
+  }
+
+  /* Katakli to'r (2-topshiriq chizmasi) */
+  .grid-wrap {
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .coord-grid {
+    border-collapse: collapse;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    background: #ffffff;
+  }
+  .coord-grid td {
+    width: 36px;
+    height: 32px;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+  }
+  .coord-grid td.hdr {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .coord-grid td.path {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .coord-grid td.start {
+    background: #dcfce7;
+    color: #15803d;
+    border: 2px solid #16a34a;
+  }
+
+  /* Savol ichidagi jadvallar (4 va 5-topshiriqlar) */
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 15px;
+    background: #ffffff;
+  }
+  .q-table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+  }
+  .q-table td {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+  }
+
+  /* Javob qismi (ochilganda chiqadi) */
+  .task-answer {
+    background: #f0fdf4;
+    border-top: 2px solid #bbf7d0;
+    padding: 24px 26px;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ans-header {
+    display: inline-block;
+    background: #16a34a;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .ans-item {
+    background: #ffffff;
+    border-left: 4px solid #16a34a;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+  .ans-item:last-child {
+    margin-bottom: 0;
+  }
+  .ans-item b {
+    color: #15803d;
+  }
+  .code-box {
+    display: inline-block;
+    background: #1e293b;
+    color: #38bdf8;
+    font-family: Consolas, monospace;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 6px;
+  }
+  .ans-ul {
+    margin: 8px 0 4px 22px;
+  }
+  .ans-ul li {
+    margin-bottom: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="home-header">
+    <div class="teacher-info">O‘qituvchi: Ikrom Rayxonovich Kholov | 26-maktab • 9-sinf</div>
+    <div class="home-badge">INFORMATIKA VA AXBOROT TEXNOLOGIYALARI • II CHORAK 2-BSB (ORIGINAL)</div>
+    <h1>2-BSB (Original) Topshiriq Savollari va Baholash Mezoniga Mos Javoblar (Jami: 50 ball)</h1>
+    <p>Har bir topshiriq savolining ustiga sichqonchaning chap tugmasini bossangiz, uning to‘liq javobi ochiladi.</p>
+  </div>
+
+  <!-- ==================== 1-TOPSHIRIQ ==================== -->
+  <details class="task-card">
+    <summary class="task-question">
+      <div class="q-top">
+        <span class="q-badge">1-TOPSHIRIQ [10 ball] — VI bob. 6.01 Kommunikatsiya dasturlari qamrovi</span>
+        <span class="click-hint"></span>
+      </div>
+      <div class="q-title">
+        Maktabda "Kitobxonlik haftaligi" uchun afisha tayyorlanadi. Afishada katta sarlavha, bitta asosiy rasm, tadbir sanasi, vaqti, joyi va qisqa chaqiriq matni bo‘lishi kerak. Quyidagi DTP shablonlarini ko‘rib chiqing va savollarga javob bering:
+      </div>
+
+      <div class="dtp-templates">
+        <div class="tpl-card">
+          <span class="tpl-label">A</span>
+          <div class="tpl-title-box">KATTA SARLAVHA</div>
+          <div class="tpl-img-box"></div>
+          <div class="tpl-line-box"></div>
+          <div class="tpl-line-box" style="width: 75%; margin: 0 auto;"></div>
+        </div>
+        <div class="tpl-card">
+          <span class="tpl-label">B</span>
+          <div class="tpl-title-box">&nbsp;</div>
+          <div class="tpl-cols">
+            <div class="tpl-col"></div>
+            <div class="tpl-col"></div>
+            <div class="tpl-col"></div>
+            <div class="tpl-col"></div>
+            <div class="tpl-col"></div>
+          </div>
+        </div>
+        <div class="tpl-card">
+          <span class="tpl-label">C</span>
+          <div class="tpl-title-box">HUJJAT</div>
+          <div class="tpl-doc-lines"></div>
+          <div class="tpl-sign"></div>
+        </div>
+      </div>
+
+      <ul class="q-sublist">
+        <li><b>a)</b> Talabga eng mos shablonni tanlang va tanlovingizni 2 ta sabab bilan izohlang. [3 ball]</li>
+        <li><b>b)</b> Sarlavha, sana-vaqt va joy ma'lumotlarini o'quvchi tez ko'rishi uchun 3 ta formatlash yechimini yozing. [3 ball]</li>
+        <li><b>c)</b> Rasm va matnning tartibli joylashuvi afishaning o‘qilishiga qanday yordam berishini izohlang. [2 ball]</li>
+        <li><b>d)</b> Afishani nashr qilishdan oldin imlo va grammatik xatolarni qanday tekshirish mumkinligini yozing. [2 ball]</li>
+      </ul>
+    </summary>
+
+    <div class="task-answer">
+      <div class="ans-header">✅ 1-TOPSHIRIQ JAVOBI (10 ball)</div>
+      <div class="ans-item">
+        <b>a) Talabga eng mos shablon va 2 ta sabab (3 ball):</b>
+        <ul class="ans-ul">
+          <li><b>Eng mos shablon:</b> <b>A shablon</b>.</li>
+          <li><b>1-sabab:</b> A shablonda yuqori qismda katta sarlavha (<i>"KATTA SARLAVHA"</i>) uchun alohida ajratilgan maydon mavjud.</li>
+          <li><b>2-sabab:</b> Markazda bitta asosiy rasm joylashtirish uchun qulay katta blok hamda pastki qismda sana, vaqt, joy va qisqa chaqiriq matnini joylashtirishga mos bo‘limlar ko‘zda tutilgan (B shabloni ko‘p ustunli jadval/ro‘yxatga, C shabloni esa rasmiy hujjatga mo‘ljallangan).</li>
+        </ul>
+      </div>
+      <div class="ans-item">
+        <b>b) Sarlavha, sana-vaqt va joy ma'lumotlarini tez ko'rish uchun 3 ta formatlash yechimi (3 ball):</b>
+        <ul class="ans-ul">
+          <li><b>1-yechim:</b> Katta sarlavhani yirik o‘lchamli, qalin (<b>Bold</b>) shriftda va markazda yoki ko‘zga tashlanadigan joyda ajratib ko‘rsatish.</li>
+          <li><b>2-yechim:</b> Sana va vaqt ma’lumotlarini qalin shrift yoki kontrast/ajratilgan rang bilan belgilash.</li>
+          <li><b>3-yechim:</b> Joy (manzil/xona/akt zali) ma’lumotini alohida qatorga yoki alohida blok/belgi (masalan, joy belgisi yoki ramka) bilan ajratib yozish.</li>
+        </ul>
+      </div>
+      <div class="ans-item">
+        <b>c) Rasm va matnning tartibli joylashuvi afishaning o‘qilishiga qanday yordam beradi? (2 ball):</b><br>
+        Rasm va matnning tartibli, mantiqiy joylashuvi vizual tartibni saqlaydi, o‘quvchining e’tiborini avval asosiy g‘oya va rasmga, keyin esa muhim ma’lumotlarga yo‘naltiradi. Matnlar bir-biriga aralashib ketmaydi, o‘qish osonlashadi va afisha estetik jihatdan tushunarli bo‘ladi.
+      </div>
+      <div class="ans-item">
+        <b>d) Nashr qilishdan oldin imlo va grammatik xatolarni qanday tekshirish mumkin? (2 ball):</b>
+        <ul class="ans-ul">
+          <li>DTP yoki matn muharriridagi o‘rnatilgan imlo va grammatika tekshiruv vositalaridan (masalan, <b>Spelling &amp; Grammar / F7</b>) foydalanish.</li>
+          <li>Matnni boshidan oxirigacha diqqat bilan qayta o‘qib chiqish (boshqa kishiga ham o‘qitib ko‘rish) hamda sana, vaqt, joy nomi va tinish belgilarini tekshirish.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================== 2-TOPSHIRIQ ==================== -->
+  <details class="task-card">
+    <summary class="task-question">
+      <div class="q-top">
+        <span class="q-badge">2-TOPSHIRIQ [10 ball] — VI bob. 6.04 Boshqaruv dasturlaridagi mikroprotsessorlar</span>
+        <span class="click-hint"></span>
+      </div>
+      <div class="q-title">
+        Rasmda obyekt C2 nuqtada o'ng tomonga qaragan holda joylashgan. Uzuq chiziq obyekt yurishi kerak bo'lgan yo'lni ko‘rsatadi. Har bir katak 1 qadamga teng. Yon tomonda keltirilgan buyruqlardan foydalanib savollarga javob yozing.<br>
+        Buyruqlar: <b>FD(n)</b> — oldinga n qadam; <b>BK(n)</b> — orqaga n qadam; <b>LEFT</b> — chapga 90° burilish; <b>RIGHT</b> — o'ngga 90° burilish; <b>REPEAT k[...]</b> — qavs ichidagi buyruqlarni k marta takrorlash.
+      </div>
+      <div class="grid-wrap">
+        <table class="coord-grid">
+          <tr><td class="hdr">7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="hdr">6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="hdr">5</td><td></td><td></td><td class="path">↓←</td><td class="path">←</td><td class="path">←</td><td class="path">←</td><td class="path">↑←</td><td></td></tr>
+          <tr><td class="hdr">4</td><td></td><td></td><td class="path">↓</td><td></td><td></td><td></td><td class="path">↑</td><td></td></tr>
+          <tr><td class="hdr">3</td><td></td><td></td><td class="path">↓</td><td></td><td></td><td></td><td class="path">↑</td><td></td></tr>
+          <tr><td class="hdr">2</td><td></td><td></td><td class="start">▶ S</td><td class="path">→</td><td class="path">→</td><td class="path">→</td><td class="path">→↑</td><td></td></tr>
+          <tr><td class="hdr">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="hdr"></td><td class="hdr">A</td><td class="hdr">B</td><td class="hdr">C</td><td class="hdr">D</td><td class="hdr">E</td><td class="hdr">F</td><td class="hdr">G</td><td class="hdr">H</td></tr>
+        </table>
+      </div>
+      <ul class="q-sublist">
+        <li><b>a)</b> Obyekt S nuqtadan boshlab yo'lni to'liq bosib o'tish uchun buyruqlar ketma-ketligini yozing. [4 ball]</li>
+        <li><b>b)</b> (a) banddagi buyruqlar ketma-ketligini REPEAT buyrug'i yordamida qisqartirib yozing. [3 ball]</li>
+        <li><b>c)</b> Harakat yakunida obyekt qaysi nuqtada va qaysi tomonga qaragan holda bo'lishini aniqlang. [2 ball]</li>
+      </ul>
+    </summary>
+
+    <div class="task-answer">
+      <div class="ans-header">✅ 2-TOPSHIRIQ JAVOBI (10 ball)</div>
+      <div class="ans-item">
+        <b>a) C2 nuqtadan boshlab yo'lni to'liq bosib o'tish uchun buyruqlar ketma-ketligi (4 ball):</b><br>
+        Obyekt C2 da o‘ng tomonga qaragan holda turibdi: C2 → G2 (4 qadam), G2 → G5 (3 qadam), G5 → C5 (4 qadam), C5 → C2 (3 qadam):<br>
+        <span class="code-box">FD(4), LEFT, FD(3), LEFT, FD(4), LEFT, FD(3)</span>
+      </div>
+      <div class="ans-item">
+        <b>b) REPEAT buyrug'i yordamida qisqartirilgan ko'rinishi (3 ball):</b><br>
+        <span class="code-box">REPEAT 2 [FD(4), LEFT, FD(3), LEFT]</span>
+      </div>
+      <div class="ans-item">
+        <b>c) Harakat yakunida obyektning nuqtasi va yo'nalishi (2 ball):</b><br>
+        • <b>Nuqta:</b> <b>C2</b> nuqtada.<br>
+        • <b>Yo‘nalish:</b> <b>O‘ng tomonga</b> qaragan holda.
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================== 3-TOPSHIRIQ ==================== -->
+  <details class="task-card">
+    <summary class="task-question">
+      <div class="q-top">
+        <span class="q-badge">3-TOPSHIRIQ [10 ball] — VII bob. 7.04 Amalga oshirish</span>
+        <span class="click-hint"></span>
+      </div>
+      <div class="q-title">
+        Savdo tashkiloti yangi hisob-kitob tizimini avval faqat bitta filialda ikki hafta sinov tariqasida ishga tushirdi. Qolgan filiallar eski tizimdan foydalanishda davom etdi. Sinov filialidagi xodimlar yangi tizim bilan ishladi va aniqlangan muammolar qayd etildi. Muammoli vaziyat savollariga javob yozing.
+      </div>
+      <ul class="q-sublist">
+        <li><b>a)</b> Vaziyatda qaysi tizimni joriy etish usuli qo'llanganini aniqlang. [2 ball]</li>
+        <li><b>b)</b> Ushbu usulning tashkilot uchun asosiy afzalligini yozing. [2 ball]</li>
+        <li><b>c)</b> Ushbu usulda sinov filiali uchun yuzaga kelishi mumkin bo'lgan bitta kamchilikni yozing. [2 ball]</li>
+        <li><b>d)</b> Sinov filialida tayyorlangan xodimlar keyingi bosqichda qanday foyda keltirishini tushuntiring. [2 ball]</li>
+        <li><b>e)</b> Tizim barcha filiallarga joriy qilinishidan oldin sinovda aniqlangan muammolar bilan qanday ish bajarilishi kerak? [2 ball]</li>
+      </ul>
+    </summary>
+
+    <div class="task-answer">
+      <div class="ans-header">✅ 3-TOPSHIRIQ JAVOBI (10 ball)</div>
+      <div class="ans-item">
+        <b>a) Qo'llangan tizimni joriy etish usuli (2 ball):</b><br>
+        <b>Tajriba tariqasida (pilot) joriy etish</b> usuli.
+      </div>
+      <div class="ans-item">
+        <b>b) Ushbu usulning tashkilot uchun asosiy afzalligi (2 ball):</b><br>
+        Yangi tizimdagi xato va kamchiliklar faqat bitta filialda aniqlanadi, barcha filiallarga bir vaqtda tarqalib, butun tashkilot ishini izdan chiqarish xavfi kamayadi.
+      </div>
+      <div class="ans-item">
+        <b>c) Sinov filiali uchun yuzaga kelishi mumkin bo'lgan bitta kamchilik (2 ball):</b><br>
+        Sinov filiali xodimlariga qo‘shimcha yuklama tushishi, tizimdagi nosozliklar sabab vaqtincha sekinlashuv yoki noqulayliklar yuzaga kelishi mumkin.
+      </div>
+      <div class="ans-item">
+        <b>d) Sinov filialida tayyorlangan xodimlar keyingi bosqichda qanday foyda keltiradi? (2 ball):</b><br>
+        Ular yangi tizim bilan ishlash tajribasiga ega bo‘ladi va boshqa filiallar xodimlariga o‘rgatishda, maslahat berishda hamda tizimni tezkor va samarali joriy etishda yordam bera oladi.
+      </div>
+      <div class="ans-item">
+        <b>e) Barcha filiallarga joriy qilishdan oldin sinovda aniqlangan muammolar bilan qanday ish bajarilishi kerak? (2 ball):</b><br>
+        Aniqlangan xato va kamchiliklar tahlil qilinib, dasturchilar/mutaxassislar tomonidan to‘liq tuzatilishi, tizim qayta sinovdan o‘tkazilishi va shundan keyingina boshqa filiallarga tatbiq etilishi kerak.
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================== 4-TOPSHIRIQ ==================== -->
+  <details class="task-card">
+    <summary class="task-question">
+      <div class="q-top">
+        <span class="q-badge">4-TOPSHIRIQ [10 ball] — VIII bob. 8.02 Elektron xavfsizlik qoidalari</span>
+        <span class="click-hint"></span>
+      </div>
+      <div class="q-title">
+        Maktabning umumiy kompyuterida Internet Explorer'dan foydalanishda foydalanuvchi quyidagi maxfiylik talablarini qo'ydi:
+      </div>
+      <table class="q-table">
+        <tr>
+          <th style="width: 50px;">№</th>
+          <th>Talab</th>
+        </tr>
+        <tr>
+          <td><b>1</b></td>
+          <td>Brauzer yopilgach, ko'rilgan sahifalar haqidagi ma'lumotlar saqlanmasin.</td>
+        </tr>
+        <tr>
+          <td><b>2</b></td>
+          <td>Veb-saytlarga kompyuterning joylashuv ma'lumotini olishga ruxsat berilmasin.</td>
+        </tr>
+        <tr>
+          <td><b>3</b></td>
+          <td>O'z-o'zidan ochiladigan qalqib chiquvchi oynalar cheklansin.</td>
+        </tr>
+      </table>
+      <ul class="q-sublist">
+        <li><b>a)</b> 1-3 talablarning har biriga mos Internet Explorer funksiyasini yozing. [3 ball]</li>
+        <li><b>b)</b> InPrivate rejimi umumiy kompyuterda foydalanuvchi maxfiyligiga qanday yordam berishini izohlang. [2 ball]</li>
+        <li><b>c)</b> Joylashuv ma'lumotlarini cheklash nima sababdan maxfiylikni oshirishini yozing. [2 ball]</li>
+        <li><b>d)</b> Pop-up blocker nimani cheklaydi va foydalanuvchiga qanday foyda beradi? [3 ball]</li>
+      </ul>
+    </summary>
+
+    <div class="task-answer">
+      <div class="ans-header">✅ 4-TOPSHIRIQ JAVOBI (10 ball)</div>
+      <div class="ans-item">
+        <b>a) 1-3 talablarga mos Internet Explorer funksiyalari (3 ball):</b>
+        <ul class="ans-ul">
+          <li><b>1-talab</b> (brauzer yopilgach ko‘rilgan sahifalar ma’lumotlari saqlanmasin): <b>InPrivate Browsing</b> (InPrivate ko‘rish rejimi).</li>
+          <li><b>2-talab</b> (joylashuv ma’lumotiga ruxsat berilmasin): <b>Location / Geolocation</b> ruxsatini bloklash yoki o‘chirish (joylashuvni aniqlashni cheklash).</li>
+          <li><b>3-talab</b> (qalqib chiquvchi oynalar cheklansin): <b>Pop-up Blocker</b>.</li>
+        </ul>
+      </div>
+      <div class="ans-item">
+        <b>b) InPrivate rejimi umumiy kompyuterda foydalanuvchi maxfiyligiga qanday yordam beradi? (2 ball):</b><br>
+        InPrivate rejimi yopilganda ko‘rilgan veb-sahifalar tarixi, vaqtinchalik fayllar, cookie fayllari hamda kiritilgan ma’lumotlar kompyuterda saqlanmaydi. Natijada umumiy kompyuterdan keyin foydalanadigan boshqa shaxslar foydalanuvchining qaysi saytlarga kirganini ko‘ra olmaydi.
+      </div>
+      <div class="ans-item">
+        <b>c) Joylashuv ma'lumotlarini cheklash nima sababdan maxfiylikni oshiradi? (2 ball):</b><br>
+        Veb-saytlar foydalanuvchining qayerda turganini (geolokatsiyasini) aniq bila olmaydi, shaxsiy harakatlanish yoki turar joy haqidagi ma’lumotlar uchinchi tomonlarga uzatilmaydi va kuzatuv kamayadi.
+      </div>
+      <div class="ans-item">
+        <b>d) Pop-up blocker nimani cheklaydi va foydalanuvchiga qanday foyda beradi? (3 ball):</b>
+        <ul class="ans-ul">
+          <li><b>Nimani cheklaydi:</b> Veb-saytlarda foydalanuvchi so‘ramasdan o‘z-o‘zidan ochiladigan qalqib chiquvchi (pop-up) oynalarni bloklaydi.</li>
+          <li><b>Foydasi:</b> Keraksiz reklamalarning oldini oladi, ekranni tartibli saqlaydi hamda firibgarlik yoki zararli sahifalarga tasodifan kirib qolishdan himoya qiladi.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================== 5-TOPSHIRIQ ==================== -->
+  <details class="task-card">
+    <summary class="task-question">
+      <div class="q-top">
+        <span class="q-badge">5-TOPSHIRIQ [10 ball] — VIII bob. 8.03 Ma'lumotlarning xavfsizligi</span>
+        <span class="click-hint"></span>
+      </div>
+      <div class="q-title">
+        Foydalanuvchiga uch xil aloqa kanali orqali shubhali xabarlar kelib tushdi. Har bir holatni tahlil qiling va savollarga javob yozing.
+      </div>
+      <table class="q-table">
+        <tr>
+          <th style="width: 50px;">№</th>
+          <th style="width: 170px;">Kanal</th>
+          <th>Xabar mazmuni</th>
+        </tr>
+        <tr>
+          <td><b>I</b></td>
+          <td>Elektron pochta</td>
+          <td>"Bank hisobingiz bloklandi. Havolani bosing va login hamda parolingizni kiriting."</td>
+        </tr>
+        <tr>
+          <td><b>II</b></td>
+          <td>Telefon qo'ng'irog'i</td>
+          <td>Qo'ng'iroq qiluvchi o‘zini bank xodimi deb tanishtirib, karta PIN-kodini so'radi.</td>
+        </tr>
+        <tr>
+          <td><b>III</b></td>
+          <td>SMS</td>
+          <td>"Siz sovrin yutdingiz. Mukofotni olish uchun havolani bosing."</td>
+        </tr>
+      </table>
+      <ul class="q-sublist">
+        <li><b>a)</b> I, II va III holatlarni mos ravishda phishing, vishing va smishing turlariga ajrating. [3 ball]</li>
+        <li><b>b)</b> Har bir holatda foydalanuvchi bajarishi kerak bo'lgan eng xavfsiz amalni yozing. [3 ball]</li>
+        <li><b>c)</b> https:// manzilidagi "s" nimani bildiradi va SSL ma'lumotlarni uzatishda qanday vazifa bajaradi? [2 ball]</li>
+        <li><b>d)</b> Bulutli texnologiyalarda serverlar ma'lumotlarni saqlash va ulardan foydalanishda qanday vazifa bajaradi? [2 ball]</li>
+      </ul>
+    </summary>
+
+    <div class="task-answer">
+      <div class="ans-header">✅ 5-TOPSHIRIQ JAVOBI (10 ball)</div>
+      <div class="ans-item">
+        <b>a) I, II va III holatlarni mos ravishda ajratish (3 ball):</b>
+        <ul class="ans-ul">
+          <li><b>I holat (Elektron pochta):</b> <b>Phishing</b>.</li>
+          <li><b>II holat (Telefon qo‘ng‘irog‘i):</b> <b>Vishing</b>.</li>
+          <li><b>III holat (SMS):</b> <b>Smishing</b>.</li>
+        </ul>
+      </div>
+      <div class="ans-item">
+        <b>b) Har bir holatda foydalanuvchi bajarishi kerak bo'lgan eng xavfsiz amal (3 ball):</b>
+        <ul class="ans-ul">
+          <li><b>I holat (Phishing):</b> Shubhali havolani bosmaslik, login va parolni kiritmaslik, xatni spam/shubhali deb belgilash yoki o‘chirish va rasmiy manba orqali tekshirish.</li>
+          <li><b>II holat (Vishing):</b> Karta PIN-kodini (va boshqa maxfiy kodlarni) telefon orqali aytmaslik, suhbatni yakunlash va bankning rasmiy raqamiga o‘zi qo‘ng‘iroq qilib aniqlashtirish.</li>
+          <li><b>III holat (Smishing):</b> SMS’dagi shubhali havolaga kirmaslik, shaxsiy ma’lumotlarni kiritmaslik va xabarni o‘chirib tashlash.</li>
+        </ul>
+      </div>
+      <div class="ans-item">
+        <b>c) https:// manzilidagi "s" nimani bildiradi va SSL ma'lumotlarni uzatishda qanday vazifa bajaradi? (2 ball):</b>
+        <ul class="ans-ul">
+          <li><b>"s" (Secure)</b> — xavfsiz ulanishni bildiradi.</li>
+          <li><b>SSL (Secure Sockets Layer)</b> foydalanuvchi qurilmasi va server o‘rtasida uzatiladigan ma’lumotlarni shifrlaydi, ularning o‘qilishi yoki o‘zgartirilishidan himoya qiladi va saytning haqiqiyligini tasdiqlashga yordam beradi.</li>
+        </ul>
+      </div>
+      <div class="ans-item">
+        <b>d) Bulutli texnologiyalarda serverlar ma'lumotlarni saqlash va ulardan foydalanishda qanday vazifa bajaradi? (2 ball):</b><br>
+        Bulutli serverlar foydalanuvchi ma’lumotlari va fayllarini masofaviy xotirada ishonchli saqlaydi, zaxiralaydi, qayta ishlaydi hamda internet orqali turli qurilmalardan istalgan vaqtda ularga kirish va birgalikda foydalanish imkonini ta’minlaydi.
+      </div>
+    </div>
+  </details>
+
+</div>
+</body>
+</html>
